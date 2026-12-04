@@ -1,22 +1,36 @@
 import numpy as np
+from collections.abc import Callable
+
 
 
 rng=np.random.default_rng(42)
 
-def normal(loc:float, scale:float, size:int)->float:
+def normal(loc:float, scale:float, size:int)->np.ndarray:
     """This function generates a normal distribution of random numbers"""
     return rng.normal(loc, scale, size)
 
+def calculate(function:Callable, value:float)->float:
+    return function(value)
 
-
-def monte_carlo(loc, scale, size, f(x)):
-    """This function takes the random numbers and apply them to some function"""
+def monte_carlo(function:Callable[[float],float], loc:float, scale:float, n_samples:int)->list[float]: # Callable[[float],float] takes a float and returns a float
+    """This function takes the random numbers and apply them to some function. n_samples is kind of the same number as size but not really"""
+    samples = normal(loc, scale, n_samples) #generates ramdom numbers and saves them in sample
     results = []
-    for i in range(n_samples):
-    samples = samples[i]
-    results.append(f(x)) # Calculate an R value for each random pair of (v, theta)
+    for x in samples:
+        results.append(calculate(function, x)) 
+    return results
 
 #def add(x,y):
 #    return x + y
+
+
+#tjekker at det virker
+def f(x):
+    return x**2
+
+results = monte_carlo(f, 10, 2, 10)
+
+print(results)
+print(len(results))
 
     
