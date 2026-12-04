@@ -6,10 +6,18 @@ from collections.abc import Callable
 rng=np.random.default_rng(42)
 
 def normal(loc:float, scale:float, size:int)->np.ndarray:
-    """This function generates a normal distribution of random numbers"""
+    """
+    This function generates a normal distribution 
+
+    Arguments:
+        loc: the mean as a float
+        scale: std as a float
+        size: 
+    """
     return rng.normal(loc, scale, size)
 
 def calculate(function:Callable, value:float)->float:
+    """This function calculates"""
     return function(value)
 
 def monte_carlo(function:Callable[[float],float], loc:float, scale:float, n_samples:int)->list[float]: # Callable[[float],float] takes a float and returns a float
