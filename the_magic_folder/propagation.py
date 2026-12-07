@@ -16,6 +16,12 @@ def normal(loc:float, scale:float, size:int)->np.ndarray:
     """
     return rng.normal(loc, scale, size)
 
+
+def poisson(lam:float, size:int)->float: #lam=mean, size= shape of output
+    return rng.poisson(lam, size)
+
+
+
 def calculate(function:Callable, value:float)->float:
     """This function calculates"""
     return function(value)
