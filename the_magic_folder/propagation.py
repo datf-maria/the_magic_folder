@@ -45,7 +45,7 @@ def constant(n_samples, constant_number:float)->float:
     return np.full(n_samples, constant_number) #returns a list with the length of n_samples consisting of a specific number 
 
 def empirical(data:list, k:int)->list:
-    return rng.choices(data, k) # picking out random numbers from the data set. 
+    return rng.choice(data, size=k) # picking out random numbers from the data set. 
 
 
 
@@ -54,30 +54,52 @@ def calculate(function:Callable, value:tuple)->tuple:
     return function(*value) # sender tuplen videre, men hvor værdierne er sepereret og ikke bare en lang
 
 def monte_carlo(
-        function:Callable[[float],float], distribution:str, n_samples:int= None, 
-                lam:float=None, loc:float = None, scale:float = None, constant_number:float = None, data:list=None, size:list=None, k:int=None)->list[float]: # Callable[[float],float] takes a float and returns a float
+        function:Callable, inputs:list, n_samples:int= None, 
+)->list[float]: # Callable[[float],float] takes a float and returns a float
     """
     This function takes the random numbers and apply them to some function. 
     n_samples is kind of the same number as size but not really
     """
-    if distribution == "normal":
-        samples = normal(loc, scale, n_samples) #generates ramdom numbers and saves them in sample
-    elif distribution == "poisson":
-        samples = poisson(lam, n_samples)
-    # elif distribution == "constant":
-    #     samples = constant(constant_number)
-    elif distribution == "empirical":
-         samples = empirical(data, k)
+
+    liste= []
+
+    for i in range(len(inputs)):
+        input=inputs[i]
+        distribution = input[0]
+
+        if distribution == "normal":
+            loc=input[1]
+            scale=input[2]
+            samples = normal(loc, scale, n_samples) #generates ramdom numbers and saves them in sample
+            liste.append(samples) 
+
+        elif distribution == "poisson":
+            lam=input[1]
+            samples = poisson(lam, n_samples)
+            liste.append(samples) 
+
+        elif distribution == "constant":
+            constant_number = input[1]
+            samples = constant(n_samples, constant_number)
+            liste.append(samples) 
+
+        elif distribution == "empirical":
+            data=input[1]
+            samples = empirical(data, k=n_samples)
+            liste.append(samples) 
+
+        else:
+            print("Missing", distribution)
 
 
+    # results = []
+    # for x in samples:
+    #     results.append(calculate(function, [x])) 
+    # return results
     results = []
-    for x in samples:
+    for x in zip(*liste):
         results.append(calculate(function, x)) 
     return results
-    # results = []
-    # for x in zip(*samples):
-    #      results.append(calculate(function, x)) 
-    # return results
 
 
 
@@ -98,9 +120,9 @@ def monte_carlo(
 
 
 
-#tjekker at det virker
-def f(x):
-    return x**2
+# #tjekker at det virker
+# def f(x, y):
+#     return x*y
 
 
 # results = monte_carlo(f, normal, 10, 2, 10)
@@ -119,7 +141,10 @@ def f(x):
 # print("this is resultss", resultass)
 
 
-data_set= [1, 4, 5]
-data_test = monte_carlo(f,"empirical", data=data_set, k=10)
-print("data_test", data_test)
+# data_set= [1, 4, 5]
+# data_test = monte_carlo(f,"empirical", data=data_set, k=5)
+# print("data_test", data_test)
+
+
+
 
