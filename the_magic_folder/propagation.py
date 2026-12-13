@@ -6,6 +6,9 @@ import random
 
 rng=np.random.default_rng(42)
 
+def uniform(l:float, u=float, size:int)->np.ndarray:
+    return np.random.uniform(l,u, size) #l=lower bound, u = upper bound, both numbers inclusive
+
 def normal(loc:float, scale:float, size:int)->np.ndarray:
     """
     This function generates a normal distribution 
@@ -86,6 +89,12 @@ def monte_carlo(
         elif distribution == "empirical":
             data=input[1]
             samples = empirical(data, k=n_samples)
+            liste.append(samples) 
+
+        elif distribution == "uniform":
+            l=input[1]
+            u=input[2]
+            samples = uniform(l,u, n_samples)
             liste.append(samples) 
 
         else:
