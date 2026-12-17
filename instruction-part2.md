@@ -5,7 +5,8 @@ This is an instruction for how to implement your own python package that automat
 We incourage you to make the code your own - choose names you find meaningful. It will be more fun later if all your packages are slightly different :)
 
 ## Prepare your project folder for Part 2
-Lets get rid of the files from part 1. Remember you can always restore them using the commit corresponding to when you handed in Assignment 1.
+Lets get rid of the files from part 1. Remember you can always r
+estore them using the commit corresponding to when you handed in Assignment 1.
 
 > **TASK:**
 >

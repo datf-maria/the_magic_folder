@@ -6,10 +6,10 @@ import random
 
 rng=np.random.default_rng(42)
 
-def uniform(l:float, u=float, size:int)->np.ndarray:
-    return np.random.uniform(l,u, size) #l=lower bound, u = upper bound, both numbers inclusive
+def uniform(l:float, u=float)->list:
+    return np.random.uniform(l,u) #l=lower bound, u = upper bound, both numbers inclusive
 
-def normal(loc:float, scale:float, size:int)->np.ndarray:
+def normal(loc:float, scale:float, size:int)->list:
     """
     This function generates a normal distribution 
 
@@ -17,11 +17,12 @@ def normal(loc:float, scale:float, size:int)->np.ndarray:
         loc: the mean as a float
         scale: std as a float
         size: what is the shape of the data
+
     """
     return rng.normal(loc, scale, size)
 
 
-def poisson(lam:float, size:int)->float: #lam=mean, size= shape of output
+def poisson(lam:float, size:int)->list: #lam=mean, size= shape of output
     """
     This function generates a normal distrubution
 
@@ -44,7 +45,7 @@ def poisson(lam:float, size:int)->float: #lam=mean, size= shape of output
     return rng.poisson(lam, size)
 
 
-def constant(n_samples, constant_number:float)->float:
+def constant(n_samples, constant_number:float)->list:
     return np.full(n_samples, constant_number) #returns a list with the length of n_samples consisting of a specific number 
 
 def empirical(data:list, k:int)->list:
@@ -64,7 +65,7 @@ def monte_carlo(
     n_samples is kind of the same number as size but not really
     """
 
-    liste= []
+    liste_monte_carlo= []
 
     for i in range(len(inputs)):
         input=inputs[i]
@@ -74,41 +75,45 @@ def monte_carlo(
             loc=input[1]
             scale=input[2]
             samples = normal(loc, scale, n_samples) #generates ramdom numbers and saves them in sample
-            liste.append(samples) 
+            liste_monte_carlo.append(samples) 
 
         elif distribution == "poisson":
             lam=input[1]
             samples = poisson(lam, n_samples)
-            liste.append(samples) 
+            liste_monte_carlo.append(samples) 
 
         elif distribution == "constant":
             constant_number = input[1]
             samples = constant(n_samples, constant_number)
-            liste.append(samples) 
+            liste_monte_carlo.append(samples) 
 
         elif distribution == "empirical":
             data=input[1]
             samples = empirical(data, k=n_samples)
-            liste.append(samples) 
+            liste_monte_carlo.append(samples) 
 
         elif distribution == "uniform":
             l=input[1]
             u=input[2]
-            samples = uniform(l,u, n_samples)
-            liste.append(samples) 
+            samples = uniform(l,u)
+            liste_monte_carlo.append(samples) 
 
         else:
             print("Missing", distribution)
+
+        liste_monte_carlo.append(function(input[1], input[2]))
+
+    return liste_monte_carlo
 
 
     # results = []
     # for x in samples:
     #     results.append(calculate(function, [x])) 
     # return results
-    results = []
-    for x in zip(*liste):
-        results.append(calculate(function, x)) 
-    return results
+    #results = []
+    #for x in zip(*liste):
+    #    results.append(calculate(function, x)) 
+    #return results
 
 
 
